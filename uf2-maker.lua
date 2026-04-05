@@ -91,7 +91,7 @@ function main()
 			print("Please specify the name of the output file.")
 			return
 		else
-			output = arg[3]
+			output = arg[4]
 		end
 	end
 
@@ -112,10 +112,10 @@ function main()
 
 	bytelim = UF2_BLOCK_LIMIT
 
+	i = 1
 	while true do
 		bytes = {}
 
-		i = 1
 		while i <= math.min(bytelim, #contents) do
 			bytes[#bytes+1] = string.byte(contents, i)
 			i = i + 1
