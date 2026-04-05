@@ -126,22 +126,22 @@ function main()
 
 		block_no = math.floor(bytelim/UF2_BLOCK_LIMIT)-1
 
-		print("Writing block " .. block_no .. " of size " .. #bytes)
+		print("Writing block " .. block_no .. " of size " .. UF2_BLOCK_LIMIT)
 
 		-- Construct block
-		MAGIC_0   = {0x0A, 0x32, 0x46, 0x55}
-		MAGIC_1   = {0x9E, 0x5D, 0x51, 0x57}
+		MAGIC_0   = {0x55, 0x46, 0x32, 0x0A}
+		MAGIC_1   = {0x57, 0x51, 0x5D, 0x9E}
 		FLAGS     = {0x00, 0x00, 0x00, 0x00}
-		MAGIC_END = {0x0A, 0xB1, 0x6F, 0x30}
+		MAGIC_END = {0x30, 0x6F, 0xB1, 0x0A}
 
 		write_bytes(output_file, MAGIC_0) -- Magic start 0
 		write_bytes(output_file, MAGIC_1) -- Magic start 1
 		write_bytes(output_file, FLAGS)   -- Flags
-		write_bytes(output_file, to_bytes(TARGET_ADDRESS, 4)) -- Target Address
+		write_bytes(output_file, reverse(to_bytes(TARGET_ADDRESS, 4))) -- Target Address
 
-		write_bytes(output_file, to_bytes(#bytes, 4)) -- Payload size
+		write_bytes(output_file, to_bytes(UF2_BLOCK_LIMIT, 4)) -- Payload size
 		write_bytes(output_file, to_bytes(block_no, 4)) -- Block number
-		write_bytes(output_file, to_bytes(TOTAL_BLOCKS, 4)) -- Total blocks
+		write_bytes(output_file, reverse(to_bytes(TOTAL_BLOCKS, 4))) -- Total blocks
 		write_bytes(output_file, FAMILY_ID) -- Family ID
 
 		write_bytes(output_file, bytes) -- Data
