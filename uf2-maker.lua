@@ -121,7 +121,7 @@ function main()
 			i = i + 1
 		end
 
-		block_no = math.floor(bytelim/UF2_BLOCK_LIMIT)
+		block_no = math.floor(bytelim/UF2_BLOCK_LIMIT)-1
 
 		print("Writing block " .. block_no .. " of size " .. #bytes)
 
