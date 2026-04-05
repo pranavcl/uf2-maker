@@ -1,8 +1,11 @@
 -- Constants
-USAGE_TEXT = [[Usage: ./uf2-maker in.bin TARGET_ADDRESS [-o out.bin]
+USAGE_TEXT = [[Usage: ./uf2-maker in.bin TARGET_ADDRESS [-o out.uf2]
 
 uf2-maker is a utility for making a UF2 file out of a binary
-file.]]
+file.
+
+Example:
+lua uf2-maker.lua in.bin 0x10000000 -o prog.uf2]]
 
 UF2_BLOCK_LIMIT = 256
 
@@ -81,7 +84,7 @@ function main()
 		return
 	end
 
-	output = "out.bin"
+	output = "out.uf2"
 
 	if #arg > 2 then
 		if arg[3] ~= "-o" then
